@@ -50,7 +50,7 @@
         if (!f || el.classList.contains('has-photo')) return;
         var im = doc.createElement('img');
         im.className = 'photo'; im.decoding = 'async'; im.draggable = false;
-        if (el.classList.contains('hero')) { im.fetchPriority = 'high'; } else { im.loading = 'lazy'; }
+        if (el.classList.contains('hero-media')) { im.fetchPriority = 'high'; } else { im.loading = 'lazy'; }
         var card = el.closest('.card');
         im.alt = card ? (card.getAttribute('aria-label') || '') : (EN ? 'Ryota Fujimaki' : '藤巻亮太');
         im.src = base + 'assets/img/photos/' + f;

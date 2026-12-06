@@ -56,12 +56,12 @@ def head(lang, page, title, desc):
 <meta property="og:image" content="{SITE}/assets/img/ogp.png">
 <meta property="og:locale" content="{'ja_JP' if lang=='ja' else 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F4F0E8">
+<meta name="theme-color" content="#ffffff">
 <meta name="photo-repo" content="silverfoxproductionatl-rgb/fujimaki">
 <link rel="icon" href="{BASE}/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho+B1:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="{BASE}/assets/css/style.css?v={V_CSS}">
 <script type="application/ld+json">{JSONLD}</script>
 </head>
@@ -279,10 +279,11 @@ def page_home(lang):
     news_top = news_cards(lang, NEWS[:6])
     disc_top = disc_cards(lang, SOLO[:4])
     if lang == 'ja':
-        hero = f'''<section class="hero" aria-label="藤巻亮太" data-photo="hero">{HERO_SVG}
+        hero = f'''<section class="hero" aria-label="藤巻亮太">
 <div class="hero-copy"><p class="hero-kicker">OFFICIAL WEBSITE</p><h1><img class="hero-logo" src="{BASE}/assets/img/logo_hori.svg" alt="藤巻亮太 Ryota Fujimaki" width="226" height="22"></h1>
 <p class="lead">山梨県笛吹市出身。2000年にレミオロメンを結成し、2012年よりソロとして活動。地元・山梨で野外音楽フェス「Mt.FUJIMAKI」を主催。</p>
-<div class="hero-cta"><a class="btn solid" href="#live">ライブ情報 <span class="arr">→</span></a><a class="btn" href="#news">最新ニュース</a></div></div></section>'''
+<div class="hero-cta"><a class="btn solid" href="#live">ライブ情報 <span class="arr">→</span></a><a class="btn" href="#news">最新ニュース</a></div></div>
+<div class="wrap"><div class="hero-media" data-photo="hero">{HERO_SVG}</div></div></section>'''
         prof = f'''<section class="sec" id="profile"><div class="wrap">{sec_head('PROFILE','プロフィール',u(lang,'profile'),'プロフィールを見る')}
 <div class="prof rv"><div class="pv">{photo_ph(lang,'アーティスト写真')}</div><div><h2 class="name">藤巻亮太</h2><p class="roman">RYOTA FUJIMAKI</p>
 <div class="prose"><p>1980年生まれ、山梨県笛吹市出身。2000年12月、同級生3人でレミオロメンを結成し、2003年にメジャーデビュー。「3月9日」「粉雪」などのヒット曲を生み出す。</p>
@@ -290,10 +291,11 @@ def page_home(lang):
 <div class="btns"><a class="btn" href="{u(lang,'profile')}">プロフィール・年譜 <span class="arr">→</span></a><a class="btn" href="{u(lang,'discography')}">ディスコグラフィ <span class="arr">→</span></a></div></div></div></div></section>'''
         heads = [('NEWS','ニュース','ニュース一覧'),('LIVE','ライブ・イベント','ライブ一覧'),('DISCOGRAPHY','最新リリース','作品一覧'),('LINKS','オフィシャルリンク','')]
     else:
-        hero = f'''<section class="hero" aria-label="Ryota Fujimaki" data-photo="hero">{HERO_SVG}
+        hero = f'''<section class="hero" aria-label="Ryota Fujimaki">
 <div class="hero-copy"><p class="hero-kicker">OFFICIAL WEBSITE</p><h1><img class="hero-logo" src="{BASE}/assets/img/logo_hori.svg" alt="藤巻亮太 Ryota Fujimaki" width="226" height="22"></h1>
 <p class="lead">Singer and songwriter from Fuefuki, Yamanashi. He formed Remioromen in 2000, has performed solo since 2012, and hosts the outdoor music festival Mt.FUJIMAKI in his home prefecture.</p>
-<div class="hero-cta"><a class="btn solid" href="#live">Live <span class="arr">→</span></a><a class="btn" href="#news">Latest news</a></div></div></section>'''
+<div class="hero-cta"><a class="btn solid" href="#live">Live <span class="arr">→</span></a><a class="btn" href="#news">Latest news</a></div></div>
+<div class="wrap"><div class="hero-media" data-photo="hero">{HERO_SVG}</div></div></section>'''
         prof = f'''<section class="sec" id="profile"><div class="wrap">{sec_head('PROFILE','About Ryota Fujimaki',u(lang,'profile'),'Full profile')}
 <div class="prof rv"><div class="pv">{photo_ph(lang,'Artist photo')}</div><div><h2 class="name">Ryota Fujimaki</h2><p class="roman">藤巻亮太</p>
 <div class="prose"><p>Born in 1980 in Fuefuki, Yamanashi. In December 2000 he formed the band Remioromen with three classmates, and the band made its major debut in 2003. Their songs “3月9日” and “粉雪” became hits.</p>
