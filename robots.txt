@@ -1,0 +1,3 @@
+# Renewal proposal: keep out of search engines until the official launch.
+User-agent: *
+Disallow: /
