@@ -411,3 +411,20 @@ main > .sec:nth-of-type(odd) .contact{background:#f5f5f7;box-shadow:none}
   .g-live .card .t,.g-hist .card .t{font-size:12.5px}
   .logo img{height:15px}
 }
+
+/* v2.1 — gray accents instead of blue, tighter corners */
+:root{--accent:#48484a;--accent-h:#1d1d1f;--sun:#48484a;--r:12px;--r-s:10px}
+:focus-visible{outline-color:#48484a}
+.btn{color:var(--accent)}
+.btn:hover,.hero .btn:hover{color:var(--accent-h)}
+.btn.solid,.contact .btn{background:var(--accent);color:#fff}
+.btn.solid:hover,.hero .btn.solid:hover,.contact .btn:hover{background:var(--accent-h);color:#fff}
+.btns .btn{border-color:rgba(0,0,0,.18)}
+.btns .btn.solid{border-color:var(--accent)}
+.btns .btn:hover{background:rgba(0,0,0,.04)}
+.more,.card .open,.ltile i{color:var(--accent)}
+.more:hover{color:var(--accent-h)}
+.ltile:hover i{color:#d2d2d7}
+.credit a:hover{color:var(--accent-h)}
+.x{border-radius:50%}
+@media (max-width:760px){:root{--r:10px}.hero-media{border-radius:12px}}
