@@ -36,6 +36,48 @@
     doc.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); });
   }
 
+
+  /* ---------- official photos: any file placed in assets/img/photos/ is shown automatically ---------- */
+  (function photos() {
+    var slots = doc.querySelectorAll('[data-photo]');
+    if (!slots.length) return;
+    var repo = (doc.querySelector('meta[name="photo-repo"]') || {}).content;
+    var css = doc.querySelector('link[href*="assets/css/style.css"]');
+    var base = css ? css.getAttribute('href').split('assets/css/')[0] : '/';
+    function apply(map) {
+      slots.forEach(function (el) {
+        var f = map[el.getAttribute('data-photo')];
+        if (!f || el.classList.contains('has-photo')) return;
+        var im = doc.createElement('img');
+        im.className = 'photo'; im.decoding = 'async'; im.draggable = false;
+        if (el.classList.contains('hero')) { im.fetchPriority = 'high'; } else { im.loading = 'lazy'; }
+        var card = el.closest('.card');
+        im.alt = card ? (card.getAttribute('aria-label') || '') : (EN ? 'Ryota Fujimaki' : '藤巻亮太');
+        im.src = base + 'assets/img/photos/' + f;
+        im.onload = function () { el.classList.add('has-photo'); };
+        el.insertBefore(im, el.firstChild);
+      });
+    }
+    function fromList(names) {
+      var map = {};
+      names.forEach(function (n) {
+        var m = /^(.+)\.(jpe?g|png|webp|avif)$/i.exec(n);
+        if (m && !map[m[1]]) map[m[1]] = n;
+      });
+      apply(map);
+    }
+    var cacheKey = 'fr-photos';
+    try { var c = JSON.parse(sessionStorage.getItem(cacheKey) || 'null'); if (c && Date.now() - c.t < 120000) { fromList(c.n); return; } } catch (_) {}
+    if (!repo || !window.fetch) return;
+    fetch('https://api.github.com/repos/' + repo + '/contents/assets/img/photos?ref=main', { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (list) {
+        var names = (list || []).filter(function (x) { return x.type === 'file'; }).map(function (x) { return x.name; });
+        try { sessionStorage.setItem(cacheKey, JSON.stringify({ t: Date.now(), n: names })); } catch (_) {}
+        fromList(names);
+      })['catch'](function () {});
+  })();
+
   /* ---------- cards ---------- */
   var groups = {};
   doc.querySelectorAll('[data-group]').forEach(function (g) {

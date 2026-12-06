@@ -1,0 +1,34 @@
+このフォルダに次の名前で写真を置くと自動で表示されます（.jpg / .jpeg / .png / .webp）
+
+hero
+profile
+tour2026
+mtfujimaki2026
+disc-20230226  朝焼けの向こう
+disc-20230125  Sunshine
+disc-20221113  この道どんな道
+disc-20210911  まほろば
+disc-20210312  どうにか今日まで生きてきた feat. 藤巻亮太
+disc-20201111  真冬のハーモニー
+disc-20200111  Heroes
+disc-20190807  僕らの街
+disc-20190626  ウイスキーが、お好きでしょ
+disc-20190403  RYOTA FUJIMAKI Acoustic Recordings 2000-2010
+disc-20170920  北極星
+disc-20170809  北極星
+disc-20170301  3月9日
+disc-201605  go my way
+disc-201603  日日是好日
+disc-201512  大切な人 / 8分前の僕ら
+disc-201505  旅立ちの日
+disc-201412  ing
+disc-201409  アメンボ
+disc-201210  オオカミ青年
+disc-201208  月食 / Beautiful day
+disc-201202  光をあつめて
+disc-20090309-remio  レミオベスト
+disc-200902-remio  Sakura
+disc-200605-remio  HORIZON
+disc-200511-remio  粉雪
+disc-200403-remio  3月9日
+disc-200303-remio  フェスタ

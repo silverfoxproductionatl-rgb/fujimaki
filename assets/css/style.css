@@ -253,3 +253,18 @@ html.locked{overflow:hidden}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
   .rv{opacity:1;transform:none}
 }
+
+/* ---------- official photos (auto-inserted when present) ---------- */
+img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0;transition:opacity .5s var(--ease)}
+.has-photo > img.photo{opacity:1}
+.tile.has-photo{background:#111}
+.tile.has-photo::after{right:auto;bottom:auto;inset:0;width:auto;aspect-ratio:auto;border-radius:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+.tile.has-photo::before{display:none}
+.tile.has-photo .tl,.tile.has-photo .big,.tile.has-photo .date{text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.ph.has-photo{background:#ddd}
+.ph.has-photo > span{display:none}
+.hero > img.photo{z-index:0}
+.hero.has-photo svg.scene{display:none}
+.hero.has-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,18,28,.15) 0%,rgba(14,18,28,0) 40%,rgba(14,18,28,.7) 100%);z-index:1}
+.hero-copy{z-index:2}
+.g-disc .card .cv{--ar:1/1}

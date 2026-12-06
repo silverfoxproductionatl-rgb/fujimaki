@@ -57,6 +57,7 @@ def head(lang, page, title, desc):
 <meta property="og:locale" content="{'ja_JP' if lang=='ja' else 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F4F0E8">
+<meta name="photo-repo" content="silverfoxproductionatl-rgb/fujimaki">
 <link rel="icon" href="{BASE}/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -116,10 +117,11 @@ def card(vis, body_html, detail_html, label):
             f'<div class="cv">{vis}</div><div class="cb">{body_html}</div>'
             f'<div class="card-detail">{detail_html}</div></article>')
 
-def tile(top, big, c, cls='', date=False):
+def tile(top, big, c, cls='', date=False, photo=''):
     c1, c2, c3 = c
+    dp = f' data-photo="{photo}"' if photo else ''
     inner = f'<span class="date">{big}</span>' if date else f'<span class="big">{big}</span>'
-    return f'<div class="tile {cls}" style="--c1:{c1};--c2:{c2};--c3:{c3}"><span class="tl">{top}</span>{inner}</div>'
+    return f'<div class="tile {cls}"{dp} style="--c1:{c1};--c2:{c2};--c3:{c3}"><span class="tl">{top}</span>{inner}</div>'
 
 PAL = [('#3E5C7A','#121826','rgba(241,176,122,.55)'), ('#C95726','#5A2414','rgba(255,214,150,.5)'),
        ('#6F7F5E','#1F2A1C','rgba(241,210,140,.45)'), ('#2B3446','#0C1018','rgba(130,170,210,.5)'),
@@ -147,7 +149,7 @@ def tour_cards(lang):
     for i, s in enumerate(TOUR['dates']):
         m, d, dow = s['m'], s['d'], s['dow'][lang]
         pref, venue = s['pref'][lang], s['venue'][lang]
-        vis = tile('ACOUSTIC TOUR 2026', f'{m}.{d}<small>{dow}</small>', PAL[(i+1) % len(PAL)], 'ridge', date=True)
+        vis = tile('ACOUSTIC TOUR 2026', f'{m}.{d}<small>{dow}</small>', PAL[(i+1) % len(PAL)], 'ridge', date=True, photo='tour2026')
         body = f'<div class="meta"><span>{E(pref)}</span><span class="tag end">{T[lang]["end"]}</span></div><p class="t">{E(venue)}</p><span class="open">{T[lang]["open"]}</span>'
         pg = ''.join(f'<a class="btn" href="{url}" target="_blank" rel="noopener">{name} <span class="arr">→</span></a>' for name, url in GUIDES[lang])
         if lang == 'ja':
@@ -167,7 +169,7 @@ def tour_cards(lang):
 
 def mt_card(lang):
     M = MTF
-    vis = tile('MT.FUJIMAKI 2026', 'Mt.FUJIMAKI<br>2026', PAL[2], 'ridge')
+    vis = tile('MT.FUJIMAKI 2026', 'Mt.FUJIMAKI<br>2026', PAL[2], 'ridge', photo='mtfujimaki2026')
     if lang == 'ja':
         body = '<div class="meta"><time datetime="2026-10-03">2026.10.03 SAT</time><span class="tag end">終了</span></div><p class="t">Mt.FUJIMAKI 2026</p><p class="s">山中湖交流プラザ きらら（山梨県山中湖村）</p><span class="open">詳しく見る</span>'
         guests = ''.join(f'<li>{E(g)}</li>' for g in M['guests']['ja'])
@@ -195,7 +197,7 @@ def mt_card(lang):
     return card(vis, body, det, 'Mt.FUJIMAKI 2026')
 
 def tour_feature(lang):
-    vis = tile('ACOUSTIC TOUR 2026', 'Acoustic<br>Tour 2026', PAL[0], 'ridge')
+    vis = tile('ACOUSTIC TOUR 2026', 'Acoustic<br>Tour 2026', PAL[0], 'ridge', photo='tour2026')
     rows = ''.join(f'<li>{s["m"]}/{s["d"]}（{s["dow"]["ja"]}）{E(s["pref"]["ja"])}　{E(s["venue"]["ja"])}</li>' if lang=='ja'
                    else f'<li>{MONTHS[s["m"]][:3]} {s["d"]} ({s["dow"]["en"]}), {E(s["pref"]["en"])}: {E(s["venue"]["en"])}</li>' for s in TOUR['dates'])
     if lang == 'ja':
@@ -216,17 +218,18 @@ def disc_cards(lang, items, offset=0):
         ds = f'{y}.{m:02d}' + (f'.{d:02d}' if d else '')
         typ = r['type'][lang]
         big = E(r['title']).replace(' / ', '<br>')
-        vis = tile(f'{typ.upper() if lang=="en" else typ}', big, PAL[(i + offset) % len(PAL)])
+        key = 'disc-' + f'{y}{m:02d}' + (f'{d:02d}' if d else '') + ('-remio' if r['artist']['en']=='Remioromen' else '')
+        vis = tile(f'{typ.upper() if lang=="en" else typ}', big, PAL[(i + offset) % len(PAL)], photo=key)
         body = f'<div class="meta"><time>{ds}</time></div><p class="t">{E(r["title"])}</p><p class="s">{E(typ)}</p>'
         extra = r.get('note', {}).get(lang, '')
         if lang == 'ja':
             det = (f'<div class="pmeta"><span>{E(r["artist"]["ja"])}</span></div><h2>{E(r["title"])}</h2>'
                    f'<dl class="dl"><dt>形態</dt><dd>{E(typ)}</dd><dt>発売日</dt><dd>{y}年{m}月' + (f'{d}日' if d else '') + f'</dd></dl>{extra}'
-                   '<p class="note">収録曲・ジャケット写真は公式素材の提供後に掲載します。</p>')
+                   '<p class="note">収録曲は公式情報の提供後に掲載します。</p>')
         else:
             det = (f'<div class="pmeta"><span>{E(r["artist"]["en"])}</span></div><h2>{E(r["title"])}</h2>'
                    f'<dl class="dl"><dt>Format</dt><dd>{E(typ)}</dd><dt>Released</dt><dd>{MONTHS[m]}' + (f' {d},' if d else '') + f' {y}</dd></dl>{extra}'
-                   '<p class="note">Track lists and cover art will be added once official materials are provided.</p>')
+                   '<p class="note">Track lists will be added once official information is provided.</p>')
         out.append(card(vis, body, det, r['title']))
     return ''.join(out)
 
@@ -241,7 +244,7 @@ def hist_cards(lang):
     return ''.join(out)
 
 def photo_ph(lang, what):
-    return (f'<div class="ph"><span><b>PHOTO</b>{"公式写真の配置枠" if lang=="ja" else "Official photo slot"}<br>{what}</span></div>')
+    return (f'<div class="ph" data-photo="profile"><span><b>PHOTO</b>{"公式写真の配置枠" if lang=="ja" else "Official photo slot"}<br>{what}</span></div>')
 
 def links_tiles(lang):
     items = LINK_TILES[lang]
@@ -276,7 +279,7 @@ def page_home(lang):
     news_top = news_cards(lang, NEWS[:6])
     disc_top = disc_cards(lang, SOLO[:4])
     if lang == 'ja':
-        hero = f'''<section class="hero" aria-label="藤巻亮太">{HERO_SVG}
+        hero = f'''<section class="hero" aria-label="藤巻亮太" data-photo="hero">{HERO_SVG}
 <div class="hero-copy"><p class="hero-kicker">OFFICIAL WEBSITE</p><h1><img class="hero-logo" src="{BASE}/assets/img/logo_hori.svg" alt="藤巻亮太 Ryota Fujimaki" width="226" height="22"></h1>
 <p class="lead">山梨県笛吹市出身。2000年にレミオロメンを結成し、2012年よりソロとして活動。地元・山梨で野外音楽フェス「Mt.FUJIMAKI」を主催。</p>
 <div class="hero-cta"><a class="btn solid" href="#live">ライブ情報 <span class="arr">→</span></a><a class="btn" href="#news">最新ニュース</a></div></div></section>'''
@@ -287,7 +290,7 @@ def page_home(lang):
 <div class="btns"><a class="btn" href="{u(lang,'profile')}">プロフィール・年譜 <span class="arr">→</span></a><a class="btn" href="{u(lang,'discography')}">ディスコグラフィ <span class="arr">→</span></a></div></div></div></div></section>'''
         heads = [('NEWS','ニュース','ニュース一覧'),('LIVE','ライブ・イベント','ライブ一覧'),('DISCOGRAPHY','最新リリース','作品一覧'),('LINKS','オフィシャルリンク','')]
     else:
-        hero = f'''<section class="hero" aria-label="Ryota Fujimaki">{HERO_SVG}
+        hero = f'''<section class="hero" aria-label="Ryota Fujimaki" data-photo="hero">{HERO_SVG}
 <div class="hero-copy"><p class="hero-kicker">OFFICIAL WEBSITE</p><h1><img class="hero-logo" src="{BASE}/assets/img/logo_hori.svg" alt="藤巻亮太 Ryota Fujimaki" width="226" height="22"></h1>
 <p class="lead">Singer and songwriter from Fuefuki, Yamanashi. He formed Remioromen in 2000, has performed solo since 2012, and hosts the outdoor music festival Mt.FUJIMAKI in his home prefecture.</p>
 <div class="hero-cta"><a class="btn solid" href="#live">Live <span class="arr">→</span></a><a class="btn" href="#news">Latest news</a></div></div></section>'''
@@ -302,7 +305,7 @@ def page_home(lang):
 <section class="sec" id="news"><div class="wrap">{sec_head(heads[0][0],heads[0][1],u(lang,'news'),heads[0][2])}{grid('g-news','news-top',news_top)}</div></section>
 <section class="sec" id="live"><div class="wrap">{sec_head(heads[1][0],heads[1][1],u(lang,'live'),heads[1][2])}{grid('g-feat','live-top',live_inner,mw=600,mh=720)}</div></section>
 {prof}
-<section class="sec" id="discography"><div class="wrap">{sec_head(heads[2][0],heads[2][1],u(lang,'discography'),heads[2][2])}{grid('g-disc','disc-top',disc_top,mw=520,mh=640,par='16/10')}</div></section>
+<section class="sec" id="discography"><div class="wrap">{sec_head(heads[2][0],heads[2][1],u(lang,'discography'),heads[2][2])}{grid("g-disc","disc-top",disc_top,mw=480,mh=720,par="1/1")}</div></section>
 <section class="sec" id="links"><div class="wrap">{sec_head(heads[3][0],heads[3][1])}<div class="grid g-link">{links_tiles(lang)}</div></div></section>
 {contact(lang)}</main>'''
     title = '藤巻亮太 オフィシャルサイト | RYOTA FUJIMAKI' if lang == 'ja' else 'Ryota Fujimaki Official Website'
@@ -358,8 +361,8 @@ def page_disc(lang):
         s1, s2 = 'Solo', 'Remioromen (selected)'
         note = '<p class="note" style="margin-top:20px">Releases listed on the current site’s profile page. Titles are shown as officially released, in Japanese.</p>'
     body = (f'<main id="main">{phead(lang,"DISCOGRAPHY",title)}<section class="sec"><div class="wrap">'
-            f'<h3 class="sub">{s1}</h3>{grid("g-disc","disc-solo",disc_cards(lang,SOLO),mw=520,mh=640,par="16/10")}'
-            f'<h3 class="sub">{s2}</h3>{grid("g-disc","disc-remio",disc_cards(lang,REMIO,3),mw=520,mh=640,par="16/10")}{note}</div></section></main>')
+            f'<h3 class="sub">{s1}</h3>{grid("g-disc","disc-solo",disc_cards(lang,SOLO),mw=480,mh=720,par="1/1")}'
+            f'<h3 class="sub">{s2}</h3>{grid("g-disc","disc-remio",disc_cards(lang,REMIO,3),mw=480,mh=720,par="1/1")}{note}</div></section></main>')
     return head(lang,'discography',f'{title} | {"藤巻亮太" if lang=="ja" else "Ryota Fujimaki"}', '藤巻亮太の作品一覧' if lang=='ja' else 'Releases by Ryota Fujimaki') + navbar(lang,'discography') + body + footer(lang,'discography')
 
 def write(path, s):
@@ -384,4 +387,6 @@ for lang in ('ja', 'en'):
         sm += f'  <url><loc>{SITE}{u(lang,p)[len(BASE):]}</loc></url>\n'
 sm += '</urlset>\n'
 write('sitemap.xml', sm)
+keys = ['hero','profile','tour2026','mtfujimaki2026'] + ['disc-' + f"{r['date'][0]}{r['date'][1]:02d}" + (f"{r['date'][2]:02d}" if r['date'][2] else '') + ('-remio' if r['artist']['en']=='Remioromen' else '') + '  ' + r['title'] for r in SOLO+REMIO]
+write('assets/img/photos/PHOTO_LIST.txt', 'このフォルダに次の名前で写真を置くと自動で表示されます（.jpg / .jpeg / .png / .webp）\n\n' + '\n'.join(keys) + '\n')
 print('built', V_CSS, V_JS)
