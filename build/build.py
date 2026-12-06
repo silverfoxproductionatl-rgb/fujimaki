@@ -83,7 +83,7 @@ def navbar(lang, page):
         sw = f'<a href="{u("ja",page)}" hreflang="ja" lang="ja">JP</a><span aria-current="true">EN</span>'
     return f'''<header class="nav">
 <div class="nav-in">
-<a class="logo" href="{u(lang,'home')}" aria-label="{t['name']} {'トップページ' if lang=='ja' else 'home'}"><span class="ja">藤巻亮太</span><span class="en">RYOTA FUJIMAKI</span></a>
+<a class="logo" href="{u(lang,'home')}" aria-label="{t['name']} {'トップページ' if lang=='ja' else 'home'}"><img src="{BASE}/assets/img/logo_hori.svg" alt="藤巻亮太 Ryota Fujimaki" width="226" height="22"></a>
 <nav aria-label="Main"><ul class="menu">{items}</ul></nav>
 <div class="lang" aria-label="Language">{sw}</div>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
@@ -277,7 +277,7 @@ def page_home(lang):
     disc_top = disc_cards(lang, SOLO[:4])
     if lang == 'ja':
         hero = f'''<section class="hero" aria-label="藤巻亮太">{HERO_SVG}
-<div class="hero-copy"><p class="hero-kicker">OFFICIAL WEBSITE</p><h1>藤巻亮太<span class="en">RYOTA FUJIMAKI</span></h1>
+<div class="hero-copy"><p class="hero-kicker">OFFICIAL WEBSITE</p><h1><img class="hero-logo" src="{BASE}/assets/img/logo_hori.svg" alt="藤巻亮太 Ryota Fujimaki" width="226" height="22"></h1>
 <p class="lead">山梨県笛吹市出身。2000年にレミオロメンを結成し、2012年よりソロとして活動。地元・山梨で野外音楽フェス「Mt.FUJIMAKI」を主催。</p>
 <div class="hero-cta"><a class="btn solid" href="#live">ライブ情報 <span class="arr">→</span></a><a class="btn" href="#news">最新ニュース</a></div></div></section>'''
         prof = f'''<section class="sec" id="profile"><div class="wrap">{sec_head('PROFILE','プロフィール',u(lang,'profile'),'プロフィールを見る')}
@@ -288,7 +288,7 @@ def page_home(lang):
         heads = [('NEWS','ニュース','ニュース一覧'),('LIVE','ライブ・イベント','ライブ一覧'),('DISCOGRAPHY','最新リリース','作品一覧'),('LINKS','オフィシャルリンク','')]
     else:
         hero = f'''<section class="hero" aria-label="Ryota Fujimaki">{HERO_SVG}
-<div class="hero-copy"><p class="hero-kicker">OFFICIAL WEBSITE</p><h1>藤巻亮太<span class="en">RYOTA FUJIMAKI</span></h1>
+<div class="hero-copy"><p class="hero-kicker">OFFICIAL WEBSITE</p><h1><img class="hero-logo" src="{BASE}/assets/img/logo_hori.svg" alt="藤巻亮太 Ryota Fujimaki" width="226" height="22"></h1>
 <p class="lead">Singer and songwriter from Fuefuki, Yamanashi. He formed Remioromen in 2000, has performed solo since 2012, and hosts the outdoor music festival Mt.FUJIMAKI in his home prefecture.</p>
 <div class="hero-cta"><a class="btn solid" href="#live">Live <span class="arr">→</span></a><a class="btn" href="#news">Latest news</a></div></div></section>'''
         prof = f'''<section class="sec" id="profile"><div class="wrap">{sec_head('PROFILE','About Ryota Fujimaki',u(lang,'profile'),'Full profile')}

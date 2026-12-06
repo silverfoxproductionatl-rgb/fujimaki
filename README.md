@@ -20,7 +20,7 @@ Silver Fox Production ATL, Inc. によるリニューアルのデザイン提案
 
 ## 写真について
 アーティスト写真・ジャケット写真は、公式素材の提供・使用許可を受けてから配置します。現在は「PHOTO 公式写真の配置枠」で表示しています。
-`assets/img/` に置き、`build/build.py` の `photo_ph()` を `<img>` に差し替えてください。ロゴも公式の `logo_hori.svg` を受け取り次第、ナビのテキストロゴと差し替えます。
+`assets/img/` に置き、`build/build.py` の `photo_ph()` を `<img>` に差し替えてください。公式ロゴ（`assets/img/logo_hori.svg`）はナビとトップに使用しています。
 
 ## 正式公開時
 - 全ページの `<meta name="robots" content="noindex, nofollow">` と `robots.txt` の `Disallow: /` を削除
